@@ -1,0 +1,11 @@
+create basic file structure
+    update readme
+    add html boilerplate
+    link css and js
+
+create primary function for gameboard logic
+    create gameboard
+    create locally scoped function to identify who's turn it is and what their marker is
+    create logic to push the current player's marker to the gameboard and refresh it
+    make sure to return the appropriate methods, to be called by the global function visible to the user(s)
+    

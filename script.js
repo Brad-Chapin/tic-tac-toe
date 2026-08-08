@@ -6,7 +6,7 @@ function Gameboard(){
     for (let x = 0; x < rows; x++){
         board[x] = [];
         for (let y = 0; y < columns; y++){
-            board[x].push("-");
+            board[x].push("");
         }
     }
 
@@ -14,8 +14,9 @@ function Gameboard(){
 const getBoard = () => board;
 
 const placeMarker = (row, col, player) => {
-    if (board[row][col] !== "-"){
-    // logic to add marker to board here
+    if (board[row][col] === ""){
+    board[row][col] =  player;
+    return board;
     }
     else {
         return;
@@ -24,11 +25,17 @@ const placeMarker = (row, col, player) => {
 
 const printBoard = () => {
     const boardWithMarkers = board.map((row) =>
-    row.map(e => e + "-"));
+    // edit this line to call the placeMarker function once it's finished
+    row.map(e => e + ""));
     console.log(boardWithMarkers);
 }
  return {getBoard, placeMarker, printBoard};
 };
 
 const game = Gameboard();
+
+game.placeMarker(0, 0, "X");
+game.placeMarker(1, 1, "O");
+game.placeMarker(0, 0, "X");
+
 game.printBoard();
